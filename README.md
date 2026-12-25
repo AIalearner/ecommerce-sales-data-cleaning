@@ -25,3 +25,63 @@ When available information is insufficient to justify an automatic correction, t
 
 ### Modular and Dual-Mode Execution
 Each processing module can be executed independently for debugging and intermediate data inspection. Alternatively, the entire pipeline can be executed through a single entry point to generate the final cleaned dataset and sales reports.
+
+## Results
+
+### Data Quality Improvement
+
+The cleaning pipeline reduced the original 258 order line
+records to 252 records by removing duplicates and resolving
+conflicting records.
+
+Missing prices, missing quantities, zero quantities, and
+missing dates were resolved. Inconsistent categorical values
+were standardized, and unnecessary customer information
+was removed to minimize privacy risks.
+
+![Data Quality Improvement](docs/cleaned_summary.png)
+
+### Transparent Processing and Exception Handling
+
+The pipeline provides clear processing logs that distinguish
+initial data conditions, applied corrections, and records
+requiring manual review.
+
+- `[START]`: Initial data quality conditions.
+- `[CHANGE]`: Applied corrections and modifications.
+- `[REVIEW]`: Abnormal or conflicting records requiring review.
+
+#### Deduplication and Quantity Repair
+
+![Deduplication and Quantity Repair](docs/logs_1.png)
+
+#### Date Recovery and Validation
+
+![Date Recovery and Validation](docs/logs_2.png)
+
+Manual confirmations shown in these logs represent simulated
+client responses for demonstration purposes.
+
+### Automated Sales Reports
+
+The reporting module automatically identifies available
+months in the cleaned dataset and generates monthly sales
+summaries and country-level sales visualizations.
+
+#### Monthly Sales Overview
+
+![Monthly Sales](reports/monthly_sales.png)
+
+#### Sales by Country — October 2026
+
+![October Sales by Country](reports/sales_by_country_2026-10.png)
+
+#### Sales by Country — November 2026
+
+![November Sales by Country](reports/sales_by_country_2026-11.png)
+
+### Input and Output Files
+
+- [Original Sales Dataset](raw_sales_export.csv)
+- [Cleaned Sales Dataset](cleaned_sales_final.csv)
+- [Monthly Sales Summary](reports/monthly_sales_summary.csv)
