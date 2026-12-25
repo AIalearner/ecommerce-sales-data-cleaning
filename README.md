@@ -85,3 +85,96 @@ summaries and country-level sales visualizations.
 - [Original Sales Dataset](raw_sales_export.csv)
 - [Cleaned Sales Dataset](cleaned_sales_final.csv)
 - [Monthly Sales Summary](reports/monthly_sales_summary.csv)
+
+## Project Structure
+
+```text
+ecommerce-sales-data-cleaning/
+├── docs/                       # Processing logs and documentation images
+├── reports/                    # Generated sales reports and visualizations
+├── clean_01_price.py           # Price validation and recovery
+├── clean_02_quantity.py        # Deduplication and quantity correction
+├── clean_03_date.py            # Date validation and recovery
+├── clean_04_category.py        # Categorical data standardization
+├── generate_report.py          # Automated report generation
+├── main.py                     # Pipeline entry point
+├── raw_sales_export.csv        # Original dataset
+├── cleaned_sales_final.csv     # Final cleaned dataset
+├── requirements.txt            # Python dependencies
+├── .gitignore
+└── README.md
+```
+
+The pipeline is divided into independent processing modules
+to improve maintainability, readability, and debugging efficiency.
+
+## How to Run
+
+### Requirements
+
+- Python 3.12 (tested environment)
+- Pandas
+- Matplotlib
+
+### Install Dependencies
+
+Download or clone this repository and open a terminal
+in the project root directory.
+
+Install the required dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Full Pipeline Mode
+
+```bash
+python main.py
+```
+
+This mode executes the entire cleaning and reporting pipeline
+automatically, without generating intermediate CSV files.
+
+The program generates:
+
+- Final cleaned CSV dataset
+- Monthly sales summary
+- Monthly sales visualization
+- Country-level sales visualizations for each available month
+
+### Independent Debugging Mode
+
+Each module can also be executed independently in sequence:
+
+```bash
+python clean_01_price.py
+python clean_02_quantity.py
+python clean_03_date.py
+python clean_04_category.py
+python generate_report.py
+```
+
+Intermediate CSV files are generated during standalone execution,
+allowing developers to inspect processing results and identify
+issues at each stage.
+
+## Limitations
+
+- This project uses synthetic e-commerce data to simulate
+  a real-world data cleaning and reporting scenario.
+- Data cleaning rules are tailored to the provided dataset
+  and its specific business requirements.
+- Automatic corrections are performed only when supported
+  by the defined validation rules.
+- Manual corrections simulate client-confirmed information
+  and must be independently verified for real-world datasets.
+- The current reporting period validation is configured
+  for October and November 2026.
+- Sales calculations are designed for USD-denominated records.
+  Multi-currency conversion is not implemented.
+- Different datasets may require adjustments to validation
+  rules, column definitions, and business logic.
+
+The project prioritizes simplicity, transparency, and reliable
+data processing over unnecessary generalization.
